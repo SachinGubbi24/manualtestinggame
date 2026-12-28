@@ -1,0 +1,630 @@
+# MASTER GAME DEVELOPMENT PROMPT
+## Super Mario-Inspired 2D Adventure Game – Manual Testing Quiz Edition
+
+Act as a **Senior 2D Game Developer, Game UI/UX Designer, Animation Engineer, and Gameplay Logic Architect**.
+
+Your task is to develop a complete, polished, playable 2D adventure platformer game inspired by the simplicity and engaging gameplay of Super Mario, combined with a Manual Testing quiz experience.
+
+The game must feel like a professionally developed platformer, with smooth character movement, colourful environments, magical effects, interactive checkpoints, enemies, obstacles, collectibles, and animated quiz popups.
+
+Do not create just a static prototype or UI mockup. Build a fully functional game with proper gameplay mechanics.
+
+---
+
+# 1. ATTACHED IMAGE REFERENCES – VERY IMPORTANT
+
+I will attach multiple reference images along with this prompt.
+
+You MUST carefully inspect and use the attached images as references.
+
+### Reference Image 1 – Game UI Design Reference
+Use the attached UI reference images to understand:
+- Overall game visual style.
+- Background appearance.
+- Button designs.
+- Colours and gradients.
+- Borders and glowing effects.
+- Typography and visual hierarchy.
+- Popup and panel styling.
+- Magical and colourful visual atmosphere.
+
+Use these images as visual inspiration and maintain a consistent design language throughout the game.
+
+Do not blindly copy the images. Adapt their visual elements into a cohesive, professional game interface.
+
+### Reference Image 2 – Main Character Reference
+
+I will attach an image of the character.
+
+**This image must be treated as the primary character design reference.**
+
+Requirements:
+- Recreate or incorporate the character while maintaining its original appearance.
+- Preserve its colours, proportions, facial features, clothing, and distinctive characteristics.
+- Do not randomly replace the character with a generic platformer character.
+- Maintain visual consistency throughout the game.
+- Create suitable walking, running, jumping, falling, idle, and shooting animations based on the character reference.
+- If the attached image does not contain multiple poses, create consistent animation frames based on the same character design.
+
+The character should be visually recognizable throughout the entire game.
+
+---
+
+# 2. GAME DESIGN AND VISUAL STYLE
+
+Create a colourful 2D side-scrolling platformer.
+
+Visual direction:
+- Super Mario-inspired simple gameplay.
+- Colourful fantasy adventure environment.
+- Magical atmosphere.
+- Smooth animations.
+- Bright and attractive environments.
+- Clean and minimal UI.
+- Professional game-quality presentation.
+
+Avoid overly complicated interfaces.
+
+The gameplay area should be the main focus.
+
+Use suitable parallax backgrounds, platforms, grass, trees, mountains, clouds, magical particles, and environmental decorations.
+
+---
+
+# 3. MAIN MENU
+
+Create an attractive opening screen.
+
+Display:
+
+Game title: MANUAL TESTING ADVENTURE
+
+Subtitle: Test Your Skills. Conquer Every Level!
+
+Buttons:
+- PLAY GAME
+- HOW TO PLAY
+- SOUND ON/OFF
+
+Use smooth hover animations, glowing effects, and button transitions.
+
+When the player clicks PLAY GAME, smoothly transition into the gameplay screen.
+
+---
+
+# 4. GAMEPLAY MECHANICS
+
+Implement standard 2D platformer controls.
+
+Controls:
+- Left Arrow / A – Move left.
+- Right Arrow / D – Move right.
+- Space – Jump.
+- X – Shoot when the weapon is collected.
+
+Mobile-friendly touch controls are optional but preferred.
+
+Character mechanics:
+- Smooth horizontal movement.
+- Jumping and gravity.
+- Collision detection with platforms.
+- Falling detection.
+- Landing animations.
+- Camera scrolling.
+- Proper ground detection.
+
+The character should not move unnaturally or teleport between positions.
+
+---
+
+# 5. GAME LEVEL AND CHECKPOINT SYSTEM
+
+Create a single continuous adventure level containing 20 checkpoints.
+
+Distribute checkpoints throughout the level.
+
+Each checkpoint represents one Manual Testing question.
+
+Requirements:
+- Every checkpoint must have a unique visual appearance.
+- Use glowing magical checkpoint markers.
+- Show checkpoint numbers.
+- Activate the checkpoint when the player touches it.
+- Display an appropriate activation animation.
+- Maintain the player's progress.
+
+Checkpoint sequence:
+
+Checkpoint 1 → Question 1  
+Checkpoint 2 → Question 2  
+Checkpoint 3 → Question 3  
+...  
+Checkpoint 20 → Question 20
+
+Each checkpoint should be activated only once for its corresponding question.
+
+### Important checkpoint logic
+
+- Do not display multiple questions from repeated collision events.
+- Maintain a record of answered questions.
+- Never display an already answered question.
+- Do not permanently mark an incorrectly answered question as completed.
+- Incorrectly answered questions must remain available for retry.
+- Preserve checkpoint state when the player moves backwards.
+- Do not reset the entire game when the player answers incorrectly.
+
+For checkpoints 4–20, if the player answers incorrectly and subsequently moves backwards, the same unanswered question must appear again when the player reaches that checkpoint.
+
+Correctly answered questions should never appear again.
+
+---
+
+# 6. SMOOTH CHECKPOINT QUESTION POPUP ANIMATION
+
+This is one of the most important features.
+
+When the player reaches a checkpoint, display the corresponding Manual Testing question using a smooth, professional animation.
+
+### Required animation sequence
+
+1. Detect checkpoint collision.
+2. Lock the player's movement immediately.
+3. Trigger a subtle magical checkpoint activation effect.
+4. Wait approximately 1 second before displaying the question.
+5. Smoothly fade in the question popup.
+6. Add a slight zoom-in or upward slide animation.
+7. Display the question and all four answer options.
+8. Allow the player to select an answer.
+9. Display correct/incorrect feedback.
+10. Show a short explanation.
+11. Smoothly fade out the popup.
+12. Resume gameplay after the feedback animation finishes.
+
+### Animation specifications
+
+- Popup entrance duration: approximately 0.5–1 second.
+- Popup exit duration: approximately 0.5 second.
+- Use ease-out and ease-in transitions.
+- Use a slight scale transition, such as 0.92 to 1.0.
+- Avoid flashing, abrupt appearances, or sudden disappearances.
+- Keep the popup centred on the screen.
+- Use a slightly transparent dark or magical blurred overlay.
+- Add subtle glowing borders and magical particles.
+- Ensure all four options are clearly readable.
+- Maintain proper spacing between options.
+- Keep the popup above the gameplay layer and HUD.
+
+### Timer requirements
+
+The 1-second visual delay must NOT reset or pause the game timer.
+
+Maintain the game timer independently from the popup animation system.
+
+If the game has a countdown timer, it must continue running during the popup delay and question display unless the game design explicitly requires otherwise.
+
+### Player movement requirements
+
+The character must remain stationary while:
+- The checkpoint activation animation plays.
+- The question popup is visible.
+- The player is selecting an answer.
+- Correct/incorrect feedback is being displayed.
+
+Prevent accidental movement or jumping during this sequence.
+
+### Prevent duplicate questions
+
+Use a checkpoint state management system.
+
+Possible states:
+- inactive
+- activating
+- question_pending
+- answering
+- feedback
+- completed
+
+Only allow a checkpoint to enter the activation sequence once at a time.
+
+Do not use collision detection alone to determine whether a question should appear.
+
+---
+
+# 7. MANUAL TESTING QUESTIONS – 20 QUESTIONS
+
+Create 20 multiple-choice questions covering beginner-to-intermediate Manual Testing concepts.
+
+Each question must have:
+- One question.
+- Four answer options (A, B, C, D).
+- Only one correct answer.
+- A correct/incorrect feedback message.
+- A short explanation.
+
+Use the following questions:
+
+### Question 1 – What is Software Testing?
+A. Writing software code  
+B. Evaluating software to identify defects  
+C. Designing a website  
+D. Installing applications  
+
+Correct Answer: B
+
+### Question 2 – What is Manual Testing?
+A. Testing software without automation scripts  
+B. Testing using only programming languages  
+C. Developing applications  
+D. Writing database queries  
+
+Correct Answer: A
+
+### Question 3 – What is a Test Case?
+A. A software development tool  
+B. A document containing steps, test data, and expected results  
+C. A programming language  
+D. A database table  
+
+Correct Answer: B
+
+### Question 4 – What is a Bug?
+A. A software feature  
+B. An error or defect in the software  
+C. A testing tool  
+D. A test environment  
+
+Correct Answer: B
+
+### Question 5 – What is a Test Scenario?
+A. A high-level description of what needs to be tested  
+B. A programming function  
+C. A database query  
+D. A deployment activity  
+
+Correct Answer: A
+
+### Question 6 – What is Smoke Testing?
+A. Testing individual functions in detail  
+B. Checking whether critical functionalities work after a build  
+C. Testing application performance under heavy load  
+D. Testing database security  
+
+Correct Answer: B
+
+### Question 7 – What is Sanity Testing?
+A. A quick check to verify specific changes or fixes work correctly  
+B. Complete application testing  
+C. Testing network connectivity  
+D. Testing user interface colours  
+
+Correct Answer: A
+
+### Question 8 – What is Regression Testing?
+A. Testing only newly developed features  
+B. Verifying existing functionality after code changes  
+C. Testing an application for the first time  
+D. Testing only the login page  
+
+Correct Answer: B
+
+### Question 9 – What is Retesting?
+A. Testing the entire application again  
+B. Verifying that a previously reported defect has been fixed  
+C. Testing application performance  
+D. Testing a new operating system  
+
+Correct Answer: B
+
+### Question 10 – What is Severity?
+A. How quickly a bug must be fixed  
+B. The impact of a defect on the application  
+C. The number of testers  
+D. The time required for testing  
+
+Correct Answer: B
+
+### Question 11 – What is Priority?
+A. The urgency with which a defect should be fixed  
+B. The impact of a defect  
+C. The number of test cases  
+D. The application version  
+
+Correct Answer: A
+
+### Question 12 – What is the STLC?
+A. Software Testing Life Cycle  
+B. Software Technical Learning Code  
+C. System Testing Level Control  
+D. Software Tool Lifecycle  
+
+Correct Answer: A
+
+### Question 13 – What is the first phase of STLC?
+A. Test Execution  
+B. Test Closure  
+C. Requirement Analysis  
+D. Defect Retesting  
+
+Correct Answer: C
+
+### Question 14 – What is Positive Testing?
+A. Testing with valid inputs  
+B. Testing with invalid inputs  
+C. Testing without requirements  
+D. Testing only negative scenarios  
+
+Correct Answer: A
+
+### Question 15 – What is Negative Testing?
+A. Testing application colours  
+B. Testing with invalid or unexpected inputs  
+C. Testing only successful scenarios  
+D. Testing application speed  
+
+Correct Answer: B
+
+### Question 16 – What is Black Box Testing?
+A. Testing internal source code  
+B. Testing functionality without knowing internal implementation  
+C. Testing database architecture  
+D. Testing programming syntax  
+
+Correct Answer: B
+
+### Question 17 – What is Boundary Value Analysis?
+A. Testing random values  
+B. Testing values at and around input boundaries  
+C. Testing only maximum values  
+D. Testing database records  
+
+Correct Answer: B
+
+### Question 18 – What is Equivalence Partitioning?
+A. Dividing input data into groups expected to behave similarly  
+B. Testing every possible input  
+C. Dividing application modules  
+D. Testing only invalid data  
+
+Correct Answer: A
+
+### Question 19 – What is a Defect Life Cycle?
+A. The stages a defect passes through from reporting to closure  
+B. The software installation process  
+C. The development team's daily schedule  
+D. The application deployment process  
+
+Correct Answer: A
+
+### Question 20 – What is UAT?
+A. User Acceptance Testing  
+B. Universal Application Testing  
+C. User Automation Technique  
+D. Unified Application Tool  
+
+Correct Answer: A
+
+### Question behaviour
+
+- Display one question at a time.
+- Randomize answer option order if implemented, but preserve the correct answer mapping.
+- Do not randomize the question sequence.
+- Prevent selecting multiple answers.
+- Highlight the selected answer.
+- Clearly indicate the correct answer after submission.
+- Show a short educational explanation.
+- Wait briefly before closing the popup.
+- Maintain question progress.
+
+---
+
+# 8. OBSTACLES – HOLES AND GAPS
+
+Introduce platforming challenges throughout the level.
+
+Requirements:
+- Create visible holes in the ground.
+- The character must jump over holes.
+- Falling into a hole should trigger a death or respawn animation.
+- Respawn the player at the last activated safe checkpoint.
+- Preserve correctly answered questions.
+- Do not unnecessarily reset quiz progress.
+
+Add different gap widths to test the player's jumping skills.
+
+---
+
+# 9. DRAGON ENEMIES – AFTER CHECKPOINT 3
+
+Introduce small dragon enemies after the third checkpoint.
+
+Visual requirements:
+- Small, colourful fantasy dragons.
+- Animated wings.
+- Walking or flying movement.
+- Fire or magical attack effects.
+- Smooth movement toward the player.
+
+Behaviour:
+- Dragons should approach the character.
+- Dragons should create obstacles for the player.
+- The player must avoid or defeat them.
+- Dragons should not block checkpoint activation.
+- Ensure fair collision detection.
+
+Increase the difficulty gradually as the player progresses.
+
+---
+
+# 10. WEAPON COLLECTION AND SHOOTING MECHANIC
+
+Place a visible glowing gun icon as a collectible somewhere in the level.
+
+When the player touches the gun:
+- Trigger a collection animation.
+- Display a weapon-collected notification.
+- Add a gun indicator to the HUD.
+- Enable shooting using the X key.
+
+Shooting mechanics:
+- Create visible projectiles.
+- Add a shooting animation to the character.
+- Projectiles should travel in the direction the character faces.
+- Allow projectiles to hit and defeat dragons.
+- Add a suitable impact or defeat animation.
+
+The gun should only become available after it has been collected.
+
+---
+
+# 11. GAME HUD
+
+Create a clean HUD that remains visible during gameplay.
+
+Display:
+- Current checkpoint number.
+- Questions completed (e.g. 5/20).
+- Score.
+- Timer.
+- Player lives or health.
+- Weapon status.
+
+HUD requirements:
+- Simple and readable.
+- Do not cover the character.
+- Do not overlap checkpoint markers.
+- Remain fixed while the camera scrolls.
+- Use the same visual style as the attached UI references.
+
+---
+
+# 12. GAME OVER AND VICTORY SCREENS
+
+### Game Over
+
+When the player loses all lives:
+- Show a smooth game-over transition.
+- Display final score and progress.
+- Include a Restart button.
+- Include a Main Menu button.
+
+### Victory
+
+When the player completes all 20 checkpoints and reaches the final destination:
+- Trigger a celebration animation.
+- Display colourful fireworks and magical particles.
+- Show the message:
+
+"CONGRATULATIONS!"
+
+"You have successfully completed the Manual Testing Adventure!"
+
+Display:
+- Total score.
+- Correct answers.
+- Questions completed.
+- Time taken.
+
+Provide Restart and Main Menu options.
+
+---
+
+# 13. AUDIO AND VISUAL EFFECTS
+
+Add suitable sound effects:
+- Jumping.
+- Collecting items.
+- Checkpoint activation.
+- Correct answer.
+- Incorrect answer.
+- Shooting.
+- Dragon defeat.
+- Player damage.
+- Victory.
+
+Add background music suitable for a colourful fantasy adventure.
+
+Provide a sound toggle in the HUD.
+
+All visual effects should be optimized and should not negatively impact gameplay performance.
+
+---
+
+# 14. TECHNICAL IMPLEMENTATION AND CODE QUALITY
+
+Develop the game using a suitable web-based 2D game technology.
+
+Preferred:
+- HTML5.
+- CSS3.
+- JavaScript.
+- Phaser 3 if appropriate.
+
+Architecture requirements:
+- Separate gameplay logic from UI.
+- Separate quiz data from checkpoint logic.
+- Use reusable components and functions.
+- Maintain centralized game state.
+- Implement proper collision handling.
+- Implement animation state management.
+- Avoid duplicate event listeners.
+- Avoid repeated checkpoint triggers.
+- Avoid unnecessary delays that block gameplay.
+- Ensure the game works smoothly in modern desktop browsers.
+
+Important:
+Use a proper state-driven checkpoint and quiz system rather than writing all gameplay logic inside one large function.
+
+Use delta time or the game engine's update loop for movement and physics.
+
+---
+
+# 15. FINAL QUALITY REQUIREMENTS
+
+Before considering the project complete, verify the following:
+
+1. The game launches correctly.
+2. The attached character reference is used consistently.
+3. The attached UI references influence the design.
+4. The player can move and jump smoothly.
+5. All 20 checkpoints work.
+6. Each checkpoint displays the correct question.
+7. Questions appear with the required 1-second visual delay.
+8. Popup entrance and exit animations are smooth.
+9. The character remains stationary while answering.
+10. The game timer is not reset by popup animations.
+11. Correctly answered questions never reappear.
+12. Incorrectly answered questions can be retried.
+13. Moving backwards does not break checkpoint logic.
+14. Holes and jumping work correctly.
+15. Dragon enemies appear after checkpoint 3.
+16. The gun can be collected.
+17. Shooting and projectile collision work.
+18. HUD information updates correctly.
+19. Game-over and victory screens work.
+20. There are no major console errors or broken interactions.
+
+Do not leave any major feature as a non-functional placeholder.
+
+---
+
+# FINAL DEVELOPMENT INSTRUCTION
+
+Think and work like a senior game development team.
+
+Prioritize:
+1. Gameplay functionality.
+2. Correct checkpoint and quiz logic.
+3. Smooth animations.
+4. Faithful use of attached visual references.
+5. Clean and attractive UI.
+6. Performance and stability.
+
+First inspect all attached images, identify their design characteristics, and plan the game architecture.
+
+Then implement the complete game.
+
+Do not generate just a design preview. Deliver the complete playable game with all required mechanics and interactions.
+
+If the project is developed in multiple files, organize them into a clean project folder and provide clear instructions to run the game locally.
+
+**The final result should look and feel like a professionally designed 2D adventure game with an integrated Manual Testing learning experience.**

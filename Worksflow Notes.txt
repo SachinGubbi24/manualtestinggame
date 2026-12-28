@@ -1,0 +1,31 @@
+09-12-2026 // 2:18 research and prompt and game play and game design and adding referesences 
+used open ai for reaech and prompt generation for claude opus 5.5
+
+opus 5.5 started at 15:58 to 14:26
+
+all the agents worked fine design , build and test
+
+tested the artifact file, running good
+
+exported the project file
+
+
+ui game play testing done on different machine
+
+deployed in netlify and changed the application name and deployed,
+made the domain public
+
+tested sharable url in different laptop and mobiles.
+
+the generated ui works good on laptops but in mobile ui it doesn't fits(full screen) the screen but works good
+
+game testing by different user
+he noticed that in the quiz the correct answers are described in more lines and other three are less
+
+OPUS 5.5 USAGE : 3.88 DOLLARS
+
+app live url : https://learnandplaygenius.netlify.app/
+
+
+
+

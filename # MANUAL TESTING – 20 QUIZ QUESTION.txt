@@ -1,0 +1,214 @@
+# MANUAL TESTING – 20 QUIZ QUESTIONS WITH ANSWERS
+
+**Q1. What is Manual Testing?**
+
+A) Testing performed using automation tools  
+B) Testing performed manually by a tester without automation scripts  
+C) Testing performed only by developers  
+D) Testing performed by compiling code  
+
+Answer: B) Testing performed manually by a tester without automation scripts.
+
+---
+
+**Q2. What is the main objective of Software Testing?**
+
+A) To identify defects and ensure software quality  
+B) To increase application size  
+C) To write source code  
+D) To design user interfaces  
+
+Answer: A) To identify defects and ensure software quality.
+
+---
+
+**Q3. What is a Test Case?**
+
+A) A set of steps, inputs, and expected results used to verify functionality  
+B) A programming language  
+C) A database table  
+D) A software installation file  
+
+Answer: A) A set of steps, inputs, and expected results used to verify functionality.
+
+---
+
+**Q4. What is a Bug or Defect?**
+
+A) A flaw that causes software to behave incorrectly  
+B) A successful test execution  
+C) A software requirement  
+D) A development environment  
+
+Answer: A) A flaw that causes software to behave incorrectly.
+
+---
+
+**Q5. Which testing is performed without knowledge of the internal code?**
+
+A) White Box Testing  
+B) Black Box Testing  
+C) Unit Testing  
+D) Code Review  
+
+Answer: B) Black Box Testing.
+
+---
+
+**Q6. What is Smoke Testing?**
+
+A) Testing the application's security  
+B) Testing basic critical functionalities to check whether the build is stable  
+C) Testing only the database  
+D) Testing application performance under heavy load  
+
+Answer: B) Testing basic critical functionalities to check whether the build is stable.
+
+---
+
+**Q7. What is Regression Testing?**
+
+A) Testing existing functionality after changes to ensure nothing is broken  
+B) Testing only newly developed features  
+C) Testing application installation  
+D) Testing source code formatting  
+
+Answer: A) Testing existing functionality after changes to ensure nothing is broken.
+
+---
+
+**Q8. What is Sanity Testing?**
+
+A) Testing the complete application from beginning to end  
+B) Checking specific functionality after minor changes or bug fixes  
+C) Testing network connectivity  
+D) Testing application performance  
+
+Answer: B) Checking specific functionality after minor changes or bug fixes.
+
+---
+
+**Q9. What is the Software Testing Life Cycle (STLC)?**
+
+A) A sequence of activities performed during software testing  
+B) A programming framework  
+C) A software deployment tool  
+D) A database management process  
+
+Answer: A) A sequence of activities performed during software testing.
+
+---
+
+**Q10. What is a Test Scenario?**
+
+A) A detailed step-by-step test execution report  
+B) A high-level description of what needs to be tested  
+C) A source code file  
+D) A bug tracking number  
+
+Answer: B) A high-level description of what needs to be tested.
+
+---
+
+**Q11. What is the difference between Severity and Priority?**
+
+A) Both mean exactly the same thing  
+B) Severity indicates the impact of a defect; Priority indicates how urgently it should be fixed  
+C) Severity is decided by developers only  
+D) Priority measures application performance  
+
+Answer: B) Severity indicates the impact of a defect; Priority indicates how urgently it should be fixed.
+
+---
+
+**Q12. Which testing checks individual components or modules?**
+
+A) Unit Testing  
+B) System Testing  
+C) Acceptance Testing  
+D) Regression Testing  
+
+Answer: A) Unit Testing.
+
+---
+
+**Q13. What is Integration Testing?**
+
+A) Testing individual functions separately  
+B) Testing the interaction between combined modules  
+C) Testing only the user interface  
+D) Testing application installation  
+
+Answer: B) Testing the interaction between combined modules.
+
+---
+
+**Q14. What is User Acceptance Testing (UAT)?**
+
+A) Testing performed to verify whether the application meets business requirements and user expectations  
+B) Testing performed only by developers  
+C) Testing individual code statements  
+D) Testing database backups  
+
+Answer: A) Testing performed to verify whether the application meets business requirements and user expectations.
+
+---
+
+**Q15. What is the purpose of a Test Plan?**
+
+A) To write application source code  
+B) To define testing scope, objectives, resources, and approach  
+C) To create database tables  
+D) To design application logos  
+
+Answer: B) To define testing scope, objectives, resources, and approach.
+
+---
+
+**Q16. What is Exploratory Testing?**
+
+A) Testing by learning, exploring, and executing tests simultaneously  
+B) Testing using predefined automation scripts only  
+C) Testing without interacting with the application  
+D) Testing only database performance  
+
+Answer: A) Testing by learning, exploring, and executing tests simultaneously.
+
+---
+
+**Q17. What is Boundary Value Analysis?**
+
+A) Testing random values from a database  
+B) Testing values at and around the boundaries of input ranges  
+C) Testing only invalid passwords  
+D) Testing application loading speed  
+
+Answer: B) Testing values at and around the boundaries of input ranges.
+
+---
+
+**Q18. What is Equivalence Partitioning?**
+
+A) Dividing input data into groups expected to behave similarly  
+B) Testing every possible input combination  
+C) Testing only maximum input values  
+D) Dividing application modules among developers  
+
+Answer: A) Dividing input data into groups expected to behave similarly.
+
+---
+
+**Q19. What is a Test Environment?**
+
+A) The hardware, software, network, and configuration required for testing  
+B) A document containing only test cases  
+C) A bug reporting application  
+D) A programming language  
+
+Answer: A) The hardware, software, network, and configuration required for testing.
+
+---
+
+**Q20. What is Retesting?**
+
+A) Testing the entire application
